@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarRental Pro Admin - Dashboard</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #f8fafc;
+            --accent-color: #06b6d4;
+            --dark-color: #1e293b;
+            --success-color: #10b981;
+            --danger-color: #ef4444;
+            --warning-color: #f59e0b;
+        }
+
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, var(--danger-color), #dc2626) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(239, 68, 68, 0.2);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .admin-header {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(220, 38, 38, 0.1));
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            margin: 2rem 0;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .admin-title {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--danger-color), #dc2626);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .stats-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .stats-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .stats-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .admin-section {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-control {
+            border-radius: 15px;
+            border: 2px solid #e2e8f0;
+            padding: 0.8rem 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.25);
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            border: none;
+            border-radius: 15px;
+            padding: 0.8rem 2rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-outline-custom {
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            border-radius: 15px;
+            padding: 0.8rem 2rem;
+            font-weight: 600;
+            background: transparent;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-custom:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .car-admin-item {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid var(--primary-color);
+            transition: all 0.3s ease;
+        }
+
+        .car-admin-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .car-admin-item.editing {
+            background: rgba(37, 99, 235, 0.05);
+            border-left-color: var(--warning-color);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.15);
+        }
+
+        .cars-admin-list {
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .cars-admin-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .cars-admin-list::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .cars-admin-list::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+
+        .alert-custom {
+            border: none;
+            border-radius: 15px;
+            padding: 1rem 1.5rem;
+            font-weight: 500;
+        }
+
+        .alert-success-custom {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success-color);
+            border-left: 4px solid var(--success-color);
+        }
+
+        .alert-danger-custom {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger-color);
+            border-left: 4px solid var(--danger-color);
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .admin-title {
+                font-size: 2rem;
+            }
+
+            .stats-number {
+                font-size: 2rem;
+            }
+
+            .stats-icon {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-gear-fill me-2"></i>CarRental Pro Admin
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="ms-auto">
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="text-light fw-bold">
+                            <i class="bi bi-person-circle me-1"></i>
+                            <span id="user-name"></span>
+                        </span>
+                        <div class="btn-group">
+                            <button id="back-to-main-btn" class="btn btn-outline-light btn-sm">
+                                <i class="bi bi-house me-1"></i>Main Site
+                            </button>
+                            <button id="logout-btn" class="btn btn-outline-light btn-sm">
+                                <i class="bi bi-box-arrow-right me-1"></i>Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Admin Header -->
+        <div class="admin-header">
+            <h1 class="admin-title">
+                <i class="bi bi-speedometer2 me-3"></i>Admin Dashboard
+            </h1>
+            <p class="lead text-muted">Manage your car rental fleet and monitor business metrics</p>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="row" id="stats-section">
+            <div class="col-lg-3 col-md-6">
+                <div class="stats-card">
+                    <i class="bi bi-car-front stats-icon text-primary"></i>
+                    <div class="stats-number text-primary" id="total-cars">0</div>
+                    <div class="text-muted fw-bold">Total Cars</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="stats-card">
+                    <i class="bi bi-check-circle stats-icon text-success"></i>
+                    <div class="stats-number text-success" id="available-cars">0</div>
+                    <div class="text-muted fw-bold">Available Cars</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="stats-card">
+                    <i class="bi bi-calendar-check stats-icon text-warning"></i>
+                    <div class="stats-number text-warning" id="active-reservations">0</div>
+                    <div class="text-muted fw-bold">Active Reservations</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="stats-card">
+                    <i class="bi bi-currency-dollar stats-icon text-success"></i>
+                    <div class="stats-number text-success" id="total-revenue">$0</div>
+                    <div class="text-muted fw-bold">Total Revenue</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Car Management Section -->
+        <div class="admin-section">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold text-dark">
+                    <i class="bi bi-tools text-primary me-2"></i>Car Fleet Management
+                </h2>
+                <button class="btn btn-outline-custom" onclick="refreshData()">
+                    <i class="bi bi-arrow-clockwise me-2"></i>Refresh Data
+                </button>
+            </div>
+
+            <div class="row">
+                <!-- Add/Edit Car Form -->
+                <div class="col-lg-5">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-primary text-white rounded-top">
+                            <h5 class="mb-0" id="form-title">
+                                <i class="bi bi-plus-circle me-2"></i>Add New Car
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="car-form">
+                                <input type="hidden" id="car-id" name="car-id">
+
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-6">
+                                        <label for="car-make" class="form-label fw-bold">
+                                            <i class="bi bi-car-front me-1"></i>Make
+                                        </label>
+                                        <input type="text" class="form-control" id="car-make" name="make" required
+                                               placeholder="e.g. Toyota">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="car-model" class="form-label fw-bold">
+                                            <i class="bi bi-tag me-1"></i>Model
+                                        </label>
+                                        <input type="text" class="form-control" id="car-model" name="model" required
+                                               placeholder="e.g. Camry">
+                                    </div>
+                                </div>
+
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-6">
+                                        <label for="car-year" class="form-label fw-bold">
+                                            <i class="bi bi-calendar me-1"></i>Year
+                                        </label>
+                                        <input type="number" class="form-control" id="car-year" name="year"
+                                               min="1990" max="2030" required placeholder="2023">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="car-color" class="form-label fw-bold">
+                                            <i class="bi bi-palette me-1"></i>Color
+                                        </label>
+                                        <input type="text" class="form-control" id="car-color" name="color" required
+                                               placeholder="e.g. Silver">
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="car-price" class="form-label fw-bold">
+                                        <i class="bi bi-currency-dollar me-1"></i>Price per Day
+                                    </label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">$</span>
+                                        <input type="number" class="form-control" id="car-price" name="price_per_day"
+                                               step="0.01" min="0" required placeholder="45.00">
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="car-image" class="form-label fw-bold">
+                                        <i class="bi bi-image me-1"></i>Image URL
+                                    </label>
+                                    <input type="url" class="form-control" id="car-image" name="image_url"
+                                           placeholder="Leave blank for auto-generated image">
+                                    <div class="form-text">Optional: Provide a custom image URL</div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="car-available"
+                                               name="available" checked>
+                                        <label class="form-check-label fw-bold" for="car-available">
+                                            <i class="bi bi-check-circle me-1"></i>Available for rental
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="d-grid gap-2">
+                                    <button type="submit" class="btn btn-primary-custom" id="form-submit-btn">
+                                        <i class="bi bi-plus-circle me-2"></i>Add Car
+                                    </button>
+                                    <button type="button" class="btn btn-outline-secondary d-none" id="cancel-edit-btn">
+                                        <i class="bi bi-x-circle me-2"></i>Cancel Edit
+                                    </button>
+                                </div>
+                            </form>
+                            <div id="form-error" class="alert alert-danger-custom mt-3 d-none"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cars List -->
+                <div class="col-lg-7">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-light">
+                            <h5 class="mb-0 text-dark">
+                                <i class="bi bi-list me-2"></i>Current Fleet
+                                <span class="badge bg-primary ms-2" id="cars-count">0</span>
+                            </h5>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="cars-admin-list" id="cars-admin-list">
+                                <div class="text-center py-5">
+                                    <div class="loading-spinner"></div>
+                                    <p class="text-muted mt-3">Loading cars...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Global state
+        let currentUser = null;
+        let editingCarId = null;
+
+        // API base URL
+        const API_BASE_URL = window.location.origin + '/api';
+
+        // Initialize admin panel
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuthentication();
+            setupEventListeners();
+            loadAdminData();
+        });
+
+        function checkAuthentication() {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                window.location.href = '/';
+                return;
+            }
+
+            // Validate token
+            fetch(`${API_BASE_URL}/auth/me`, {
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            })
+            .then(response => {
+                if (!response.ok) {
+                    localStorage.removeItem('token');
+                    window.location.href = '/';
+                    return;
+                }
+                return response.json();
+            })
+            .then(data => {
+                if (data) {
+                    currentUser = data.user;
+                    document.getElementById('user-name').textContent = currentUser.username;
+                }
+            })
+            .catch(() => {
+                localStorage.removeItem('token');
+                window.location.href = '/';
+            });
+        }
+
+        function setupEventListeners() {
+            document.getElementById('back-to-main-btn').addEventListener('click', () => {
+                window.location.href = '/';
+            });
+
+            document.getElementById('logout-btn').addEventListener('click', () => {
+                localStorage.removeItem('token');
+                window.location.href = '/';
+            });
+
+            document.getElementById('car-form').addEventListener('submit', handleCarSubmit);
+            document.getElementById('cancel-edit-btn').addEventListener('click', cancelEdit);
+        }
+
+        async function loadAdminData() {
+            await Promise.all([
+                loadStatistics(),
+                loadCarsAdmin()
+            ]);
+        }
+
+        function refreshData() {
+            loadAdminData();
+            showToast('Data refreshed successfully!', 'success');
+        }
+
+        async function loadStatistics() {
+            try {
+                const [carsResponse, reservationsResponse] = await Promise.all([
+                    fetch(`${API_BASE_URL}/cars`),
+                    fetch(`${API_BASE_URL}/reservations`, {
+                        headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+                    })
+                ]);
+
+                const carsData = await carsResponse.json();
+                const cars = carsData.cars || [];
+
+                document.getElementById('total-cars').textContent = cars.length;
+                document.getElementById('available-cars').textContent = cars.filter(car => car.available).length;
+
+                if (reservationsResponse.ok) {
+                    const reservationsData = await reservationsResponse.json();
+                    const reservations = reservationsData.reservations || [];
+                    const activeReservations = reservations.filter(r => r.status === 'active');
+                    const totalRevenue = reservations.reduce((sum, r) => sum + parseFloat(r.total_price || 0), 0);
+
+                    document.getElementById('active-reservations').textContent = activeReservations.length;
+                    document.getElementById('total-revenue').textContent = `$${totalRevenue.toFixed(2)}`;
+                }
+            } catch (error) {
+                console.error('Failed to load statistics:', error);
+            }
+        }
+
+        async function loadCarsAdmin() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/cars`);
+                const data = await response.json();
+
+                if (response.ok) {
+                    displayCarsAdmin(data.cars);
+                } else {
+                    showError('Failed to load cars');
+                }
+            } catch (error) {
+                console.error('Failed to load cars:', error);
+                showError('Network error while loading cars');
+            }
+        }
+
+        function displayCarsAdmin(cars) {
+            const container = document.getElementById('cars-admin-list');
+            document.getElementById('cars-count').textContent = cars.length;
+
+            if (cars.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-5">
+                        <i class="bi bi-car-front" style="font-size: 3rem; color: #cbd5e1;"></i>
+                        <h5 class="text-muted mt-3">No cars in fleet</h5>
+                        <p class="text-muted">Add your first car using the form</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cars.map(car => `
+                <div class="car-admin-item ${editingCarId === car.id ? 'editing' : ''}" id="car-item-${car.id}">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h6 class="fw-bold text-dark mb-1">
+                                <i class="bi bi-car-front text-primary me-2"></i>
+                                ${car.make} ${car.model} (${car.year})
+                            </h6>
+                            <div class="row text-muted small">
+                                <div class="col-sm-6">
+                                    <i class="bi bi-palette me-1"></i>Color: ${car.color}
+                                </div>
+                                <div class="col-sm-6">
+                                    <i class="bi bi-currency-dollar me-1"></i>$${car.price_per_day}/day
+                                </div>
+                            </div>
+                            <span class="badge ${car.available ? 'bg-success' : 'bg-secondary'} mt-2">
+                                <i class="bi bi-${car.available ? 'check-circle' : 'x-circle'} me-1"></i>
+                                ${car.available ? 'Available' : 'Unavailable'}
+                            </span>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <div class="btn-group">
+                                <button class="btn btn-outline-primary btn-sm" onclick="editCar(${car.id})">
+                                    <i class="bi bi-pencil"></i>
+                                </button>
+                                <button class="btn btn-outline-danger btn-sm" onclick="deleteCar(${car.id})">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function handleCarSubmit(e) {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById('form-submit-btn');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<div class="loading-spinner me-2"></div>Processing...';
+            submitBtn.disabled = true;
+
+            const formData = new FormData(e.target);
+            const carData = {
+                make: formData.get('make'),
+                model: formData.get('model'),
+                year: parseInt(formData.get('year')),
+                color: formData.get('color'),
+                price_per_day: parseFloat(formData.get('price_per_day')),
+                image_url: formData.get('image_url'),
+                available: formData.get('available') ? 1 : 0
+            };
+
+            try {
+                let response;
+                if (editingCarId) {
+                    response = await fetch(`${API_BASE_URL}/cars/${editingCarId}`, {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${localStorage.getItem('token')}`
+                        },
+                        body: JSON.stringify(carData)
+                    });
+                } else {
+                    response = await fetch(`${API_BASE_URL}/cars`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${localStorage.getItem('token')}`
+                        },
+                        body: JSON.stringify(carData)
+                    });
+                }
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showToast(editingCarId ? 'Car updated successfully!' : 'Car added successfully!', 'success');
+                    resetForm();
+                    loadAdminData();
+                } else {
+                    showError(data.error);
+                }
+            } catch (error) {
+                showError('Network error. Please try again.');
+            } finally {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        }
+
+        function editCar(carId) {
+            fetch(`${API_BASE_URL}/cars/${carId}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.car) {
+                        const car = data.car;
+                        editingCarId = carId;
+
+                        document.getElementById('car-id').value = car.id;
+                        document.getElementById('car-make').value = car.make;
+                        document.getElementById('car-model').value = car.model;
+                        document.getElementById('car-year').value = car.year;
+                        document.getElementById('car-color').value = car.color;
+                        document.getElementById('car-price').value = car.price_per_day;
+                        document.getElementById('car-image').value = car.image_url || '';
+                        document.getElementById('car-available').checked = car.available;
+
+                        document.getElementById('form-title').innerHTML = '<i class="bi bi-pencil me-2"></i>Edit Car';
+                        document.getElementById('form-submit-btn').innerHTML = '<i class="bi bi-check-circle me-2"></i>Update Car';
+                        document.getElementById('cancel-edit-btn').classList.remove('d-none');
+
+                        document.querySelectorAll('.car-admin-item').forEach(item => {
+                            item.classList.remove('editing');
+                        });
+                        document.getElementById(`car-item-${carId}`).classList.add('editing');
+                    }
+                })
+                .catch(error => {
+                    showError('Failed to load car details');
+                });
+        }
+
+        function cancelEdit() {
+            resetForm();
+            loadCarsAdmin();
+        }
+
+        function resetForm() {
+            editingCarId = null;
+            document.getElementById('car-form').reset();
+            document.getElementById('car-id').value = '';
+            document.getElementById('form-title').innerHTML = '<i class="bi bi-plus-circle me-2"></i>Add New Car';
+            document.getElementById('form-submit-btn').innerHTML = '<i class="bi bi-plus-circle me-2"></i>Add Car';
+            document.getElementById('cancel-edit-btn').classList.add('d-none');
+            clearErrors();
+        }
+
+        async function deleteCar(carId) {
+            if (!confirm('Are you sure you want to delete this car? This action cannot be undone.')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/cars/${carId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('token')}`
+                    }
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showToast('Car deleted successfully!', 'success');
+                    if (editingCarId === carId) {
+                        resetForm();
+                    }
+                    loadAdminData();
+                } else {
+                    showError(data.error);
+                }
+            } catch (error) {
+                showError('Network error. Please try again.');
+            }
+        }
+
+        function showError(message) {
+            const errorElement = document.getElementById('form-error');
+            errorElement.textContent = message;
+            errorElement.classList.remove('d-none');
+        }
+
+        function clearErrors() {
+            document.getElementById('form-error').classList.add('d-none');
+        }
+
+        function showToast(message, type = 'success') {
+            const toastContainer = document.getElementById('toast-container') || createToastContainer();
+
+            const toastId = 'toast-' + Date.now();
+            const iconClass = type === 'success' ? 'bi-check-circle' : 'bi-exclamation-triangle';
+            const bgClass = type === 'success' ? 'bg-success' : 'bg-danger';
+
+            const toast = document.createElement('div');
+            toast.id = toastId;
+            toast.className = `toast align-items-center text-white border-0 ${bgClass}`;
+            toast.setAttribute('role', 'alert');
+            toast.innerHTML = `
+                <div class="d-flex">
+                    <div class="toast-body">
+                        <i class="bi ${iconClass} me-2"></i>${message}
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                </div>
+            `;
+
+            toastContainer.appendChild(toast);
+
+            const bsToast = new bootstrap.Toast(toast);
+            bsToast.show();
+
+            toast.addEventListener('hidden.bs.toast', () => {
+                toastContainer.removeChild(toast);
+            });
+        }
+
+        function createToastContainer() {
+            const container = document.createElement('div');
+            container.id = 'toast-container';
+            container.className = 'toast-container position-fixed top-0 end-0 p-3';
+            container.style.zIndex = '9999';
+            document.body.appendChild(container);
+            return container;
+        }
+    </script>
+</body>
+</html>

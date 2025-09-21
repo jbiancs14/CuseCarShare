@@ -1,0 +1,15 @@
+{
+  "name": "car-rental-service",
+  "version": "1.0.0",
+  "description": "A simple car rental service application",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js",
+    "install-backend": "cd backend && npm install",
+    "setup": "npm run install-backend"
+  },
+  "keywords": ["car-rental", "express", "sqlite"],
+  "author": "",
+  "license": "MIT"
+}
